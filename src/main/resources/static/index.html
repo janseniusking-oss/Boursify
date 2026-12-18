@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="Explorez les bourses d'etudes par pays de destination avec Boursify.">
+  <title>Boursify — Trouvez votre prochaine destination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Boursify, accueil"><span class="brand-mark">B</span> boursify<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a class="nav-link active" href="#destinations">Explorer</a>
+      <a class="nav-link" href="#how-it-works">Comment ça marche</a>
+    </nav>
+    <div class="top-actions">
+      <span class="trust-note"><span class="pulse"></span> Des sources que vous pouvez vérifier</span>
+      <a class="button button-outline" href="#destinations">Explorer les bourses <span aria-hidden="true">↗</span></a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Votre avenir n'a pas de frontières</div>
+        <h1>Le monde est vaste.<br><span>Votre avenir aussi.</span></h1>
+        <p class="hero-description">Trouvez des bourses d'études internationales vérifiées, pays par pays. Une recherche plus claire pour un projet qui vous ressemble.</p>
+        <a class="button button-primary hero-cta" href="#destinations">Choisir une destination <span aria-hidden="true">→</span></a>
+        <div class="hero-proof">
+          <div class="proof-icon" aria-hidden="true">✓</div>
+          <p><strong>La transparence avant tout.</strong><br>Chaque offre publiée indique sa source officielle et sa date de vérification.</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="globe">
+          <div class="globe-shine"></div>
+          <div class="continent continent-one"></div>
+          <div class="continent continent-two"></div>
+          <div class="continent continent-three"></div>
+          <div class="globe-latitude"></div>
+          <div class="globe-longitude"></div>
+        </div>
+        <div class="floating-card card-destination"><span class="flag">🇰🇷</span><span><b>Corée du Sud</b><small>Une destination à explorer</small></span><i>↗</i></div>
+        <div class="floating-card card-verified"><span class="verified-icon">✓</span><span><b>Source officielle</b><small>Vérifiée et datée</small></span></div>
+        <div class="art-caption">Des opportunités.<br><strong>Des choix éclairés.</strong></div>
+      </div>
+      <div class="hero-bottom">
+        <span>COMMENCEZ PAR VOTRE DESTINATION</span>
+        <div class="scroll-line"></div>
+        <span>01 — 08</span>
+      </div>
+    </section>
+
+    <section class="destinations section-wrap" id="destinations">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> Explorer</div>
+          <h2>Où souhaitez-vous <span>étudier ?</span></h2>
+        </div>
+        <p>Choisissez un pays pour découvrir les offres actives et leurs critères.</p>
+      </div>
+      <div id="country-grid" class="country-grid" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span> Chargement des destinations...</div>
+      </div>
+      <div class="catalogue" id="catalogue" hidden>
+        <div class="catalogue-heading">
+          <div>
+            <button type="button" class="back-link" id="back-to-countries">← Toutes les destinations</button>
+            <h3 id="catalogue-title">Bourses</h3>
+            <p id="catalogue-description">Offres actives vérifiées pour cette destination.</p>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="keyword" type="search" placeholder="Rechercher une offre..." autocomplete="off">
+          </label>
+        </div>
+        <div class="filter-row">
+          <label class="filter-field"><span>Niveau</span><select id="filter-level"><option value="">Tous les niveaux</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Échange</option></select></label>
+          <label class="filter-field"><span>Domaine</span><input id="filter-field" type="search" placeholder="Ex. ingénierie"></label>
+          <label class="filter-field"><span>Financement</span><select id="filter-funding"><option value="">Tous les financements</option><option>Bourse complète</option><option>Bourse partielle</option><option>Frais de scolarité</option></select></label>
+          <label class="filter-field"><span>Université</span><input id="filter-university" type="search" placeholder="Nom de l’établissement"></label>
+          <label class="filter-field"><span>Langue</span><select id="filter-language"><option value="">Toutes les langues</option><option>Anglais</option><option>Français</option><option>Chinois</option><option>Coréen</option></select></label>
+          <label class="filter-field"><span>Échéance avant</span><input id="filter-deadline" type="date"></label>
+          <label class="filter-field"><span>Trier par</span><select id="filter-sort"><option value="deadline">Date limite</option><option value="publication">Publication récente</option><option value="relevance">Pertinence</option></select></label>
+        </div>
+        <div class="results-meta"><span id="results-count"></span><span class="verified-label"><span>✓</span> Sources vérifiées</span></div>
+        <div id="scholarship-list" class="scholarship-list" aria-live="polite"></div>
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </section>
+
+    <section class="principles" id="how-it-works">
+      <div class="section-wrap principles-inner">
+        <div class="principles-intro">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Notre engagement</div>
+          <h2>Avancer, avec<br><span>les bonnes infos.</span></h2>
+          <p>Une bourse est une décision importante. Boursify met en avant ce qui est connu, et signale clairement ce qui reste à confirmer.</p>
+        </div>
+        <div class="principle-list">
+          <article class="principle"><span class="principle-number">01</span><div><h3>La source, toujours visible</h3><p>Chaque offre publiée renvoie vers l'organisme d'origine et affiche sa dernière date de vérification.</p></div><span class="principle-check">↗</span></article>
+          <article class="principle"><span class="principle-number">02</span><div><h3>Pas de chiffres inventés</h3><p>Les places restantes ne s'affichent que lorsqu'une source autorisée les a communiquées.</p></div><span class="principle-check">↗</span></article>
+          <article class="principle"><span class="principle-number">03</span><div><h3>Vous gardez le contrôle</h3><p>Vos projets et votre profil vous appartiennent. Les recommandations personnalisées seront toujours optionnelles.</p></div><span class="principle-check">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section-wrap">
+      <div><span class="closing-kicker">UNE DESTINATION À LA FOIS</span><h2>Votre prochain chapitre<br>commence <span>ici.</span></h2></div>
+      <a class="button button-primary" href="#destinations">Explorer les destinations <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand brand-footer" href="/"><span class="brand-mark">B</span> boursify<span class="brand-dot">.</span></a><span>Les informations officielles prévalent toujours. Vérifiez les critères auprès de l'organisme source.</span><span>© 2026 Boursify</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
